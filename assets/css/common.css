@@ -284,7 +284,9 @@ hr {
   cursor: pointer;
   background-color: var(--white-1);
   color: var(--gray-5);
-  transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out;
+  transition:
+    opacity 0.2s ease-in-out,
+    background-color 0.2s ease-in-out;
 }
 
 pre:hover .copy-code-button {

@@ -1,6 +1,6 @@
 name: Youssef Adly
 dp: https://www.gravatar.com/avatar/cf4021296247906e62a5cdc1a46dd1ce?s=100
-description: "
+description: |
   <p>
     Medical Student, MNU '29
   </p>
@@ -10,7 +10,6 @@ description: "
   <p>
     Coding hobbyist and part time dev
   </p>
-"
 email: youssefadly237@gmail.com
 contact:
   - title: linkedin

@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
           setTimeout(function () {
             copyButton.innerHTML = "Copy";
           }, 2000);
-        }
+        },
       );
     });
   });

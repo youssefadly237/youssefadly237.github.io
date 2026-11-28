@@ -1,0 +1,16 @@
+---
+permalink: /assets/js/categories-data.js
+---
+window.categories = {
+  {%- for category in site.categories %}
+  {{ category[0] | jsonify }}: [
+    {%- for post in category[1] %}
+    {
+      url: {{ post.url | relative_url | jsonify }},
+      date: {{ post.date | date_to_string | jsonify }},
+      title: {{ post.title | jsonify }},
+    },
+    {%- endfor %}
+  ],
+  {%- endfor %}
+};

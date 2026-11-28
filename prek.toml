@@ -1,0 +1,9 @@
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "oxfmt"
+name = "oxfmt"
+entry = "oxfmt --write"
+language = "system"
+types_or = ["javascript", "jsx", "json", "jsonc", "css", "scss", "html"]

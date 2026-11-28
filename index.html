@@ -2,7 +2,7 @@
 title: Blog
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   {% include head.html %}
   <body>
@@ -17,9 +17,7 @@ title: Blog
           </h2>
           <div class="categories">
             {% for c in item.categories %}
-            <a href="#!" data-base-url="{{site.baseurl}}" class="category"
-              >{{c}}</a
-            >
+            <a href="#!" data-base-url="{{site.baseurl}}" class="category">{{c}}</a>
             {% endfor %}
           </div>
         </article>
@@ -35,9 +33,7 @@ title: Blog
           <small class="date">{{post.date | date_to_string}}</small>
           <div class="categories">
             {% for c in post.categories %}
-            <a href="#!" data-base-url="{{site.baseurl}}" class="category"
-              >{{c}}</a
-            >
+            <a href="#!" data-base-url="{{site.baseurl}}" class="category">{{c}}</a>
             {% endfor %}
           </div>
         </article>
@@ -48,9 +44,7 @@ title: Blog
       {% if paginator.total_pages > 1 %}
       <nav class="pagination">
         {% if paginator.previous_page %}
-        <a
-          href="{{ paginator.previous_page_path | relative_url }}"
-          class="pagination-btn"
+        <a href="{{ paginator.previous_page_path | relative_url }}" class="pagination-btn"
           >&laquo; Prev</a
         >
         {% else %}
@@ -62,9 +56,7 @@ title: Blog
         </span>
 
         {% if paginator.next_page %}
-        <a
-          href="{{ paginator.next_page_path | relative_url }}"
-          class="pagination-btn"
+        <a href="{{ paginator.next_page_path | relative_url }}" class="pagination-btn"
           >Next &raquo;</a
         >
         {% else %}

@@ -1,105 +1,77 @@
 <head>
+  <!-- Basic metadata -->
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- SEO Meta Tags -->
-  <meta
-    name="description"
-    content="A personal profile showcasing my journey as a medical student, STEM enthusiast, and hobbyist developer. Explore my projects, blog posts."
-  />
-  <meta
-    name="keywords"
-    content="STEM, Youssef Adly, personal blog, coding, medicine, medical student, tech enthusiast, web development, hobbyist developer, programming"
-  />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="J. Adly" />
+  <meta name="description" content="{{ page.description | default: site.description }}" />
 
-  <!-- Open Graph Meta Tags (for social sharing) -->
-  <meta
-    property="og:title"
-    content="J. Adly | Medical Student, STEM Enthusiast, Hobbyist Developer"
-  />
-  <meta
-    property="og:description"
-    content="Welcome to my profile website! Here, I share my experiences as a medical student and passion for technology. Explore my latest projects, posts, and more."
-  />
+  <title>{{ page.title }} | {{ site.title }}</title>
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{ page.title }} | {{ site.title }}" />
+  <meta property="og:description" content="{{ page.description | default: site.description }}" />
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
   <meta
     property="og:image"
-    content="{{site.baseurl}}/assets/icons/mylogo.svg"
+    content="{{ site.url }}{{ site.baseurl }}/assets/icons/social-preview.png"
   />
-  <meta property="og:url" content="{{site.url}}{{page.url}}" />
-  <meta property="og:type" content="website" />
 
-  <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@youssefadly237" />
-  <meta
-    name="twitter:title"
-    content="Medicine Student, MNU '29 | HS Student, Assiut STEM School '24 | MSSS SCORP PSD GA | Coding hobbyist and part time dev | Absurdit | ⲣⲉⲙⲛ̀ⲭⲏⲙⲓ"
-  />
-  <meta
-    name="twitter:description"
-    content="Welcome to my profile website! Here, I share my experiences as a medical student and passion for technology. Explore my latest projects, posts, and more."
-  />
+  <meta name="twitter:title" content="{{ page.title }} | {{ site.title }}" />
+  <meta name="twitter:description" content="{{ page.description | default: site.description }}" />
   <meta
     name="twitter:image"
-    content="{{site.baseurl}}/assets/icons/mylogo.svg"
+    content="{{ site.url }}{{ site.baseurl }}/assets/icons/social-preview.png"
   />
 
-  <title>{{site.title}} | {{page.title}}</title>
-
-  <!-- Mastodon verification -->
+  <!-- Verification -->
   <link rel="me" href="https://mastodon.social/@youssefadly237" />
 
   <!-- Favicons -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="{{site.baseurl}}/assets/icons/mylogo.svg"
-  />
+  <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/assets/icons/mylogo.svg" />
   <link
     rel="icon"
     type="image/png"
     sizes="32x32"
-    href="{{site.baseurl}}/assets/icons/favicon-32x32.png"
-  />
-  <link
-    rel="icon"
-    type="image/png"
-    sizes="16x16"
-    href="{{site.baseurl}}/assets/icons/favicon-16x16.png"
+    href="{{ site.baseurl }}/assets/icons/favicon-32x32.png"
   />
   <link
     rel="apple-touch-icon"
     sizes="180x180"
-    href="{{site.baseurl}}/assets/icons/apple-touch-icon.png"
+    href="{{ site.baseurl }}/assets/icons/apple-touch-icon.png"
   />
-  <link rel="shortcut icon" href="{{site.baseurl}}/assets/icons/favicon.ico" />
-  {% if page.layout == "post" or page.layout == "item" %}
-  <link rel="stylesheet" href="{{site.baseurl}}/assets/css/post.css" />
-  <link rel="stylesheet" href="{{site.baseurl}}/assets/css/syntax.css" />
-  {% else %}
-  <link rel="stylesheet" href="{{site.baseurl}}/assets/css/blog.css" />
-  {%endif%}
-  <link rel="stylesheet" href="{{site.baseurl}}/assets/css/common.css" />
 
-  <script src="{{site.baseurl}}/assets/js/categories.js"></script>
-  <script src="{{site.baseurl}}/assets/js/copy-code.js"></script>
+  <!-- Stylesheets -->
+  {% if page.layout == "post" or page.layout == "item" %}
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/post.css" />
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/syntax.css" />
+  {% else %}
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/blog.css" />
+  {% endif %}
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/common.css" />
+
+  <!-- Scripts -->
+  <script defer src="{{ site.baseurl }}/assets/js/categories-data.js"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/categories.js"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/copy-code.js"></script>
+
+  {% if page.layout == "post" %}
+  <script defer src="{{ site.baseurl }}/assets/js/lbox.js"></script>
+  {% endif %}
+
+  <!-- Theme -->
   <script>
     const currentTheme = localStorage.getItem("theme");
     if (currentTheme) {
-      document.documentElement.setAttribute(
-        "data-theme",
-        localStorage.getItem("theme")
-      );
+      document.documentElement.setAttribute("data-theme", currentTheme);
     }
   </script>
-  {% if page.layout == "post" %}
-  <script defer src="{{site.baseurl}}/assets/js/lbox.js"></script>
-  {% endif %}
 
-  <!-- MathJax Configuration -->
-  <script type="text/javascript">
+  <!-- MathJax -->
+  <script>
     window.MathJax = {
       tex: {
         inlineMath: [
@@ -117,10 +89,5 @@
       },
     };
   </script>
-  <script
-    type="text/javascript"
-    id="MathJax-script"
-    async
-    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
-  ></script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
